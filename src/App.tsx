@@ -3,7 +3,13 @@ import { GoogleGenAI } from '@google/genai';
 import ReactMarkdown from 'react-markdown';
 import { Loader2, Send, Sparkles, Copy, Check, X, Trash2 } from 'lucide-react';
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+// Initialize lazily or handle missing key
+let ai: GoogleGenAI | null = null;
+try {
+  ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || 'MISSING_API_KEY' });
+} catch (error) {
+  console.error("Failed to initialize GoogleGenAI:", error);
+}
 
 export default function App() {
   const [keyword, setKeyword] = useState('');
@@ -72,6 +78,11 @@ export default function App() {
   const generateArticle = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!keyword || !audience) return;
+
+    if (!ai || !process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY === 'MISSING_API_KEY') {
+      alert("API Key Gemini tidak ditemukan. Pastikan Anda telah menambahkan GEMINI_API_KEY di Environment Variables Vercel Anda.");
+      return;
+    }
 
     setIsLoading(true);
     setArticle('');
