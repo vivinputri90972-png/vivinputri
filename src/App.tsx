@@ -18,6 +18,7 @@ export default function App() {
   const [writingMethod, setWritingMethod] = useState('standard');
   const [writingStyle, setWritingStyle] = useState('conversational');
   const [wordCount, setWordCount] = useState('1000');
+  const [language, setLanguage] = useState('Indonesia');
   const [buyingKeyword, setBuyingKeyword] = useState('');
   const [locationKeyword, setLocationKeyword] = useState('');
   const [brandName, setBrandName] = useState('');
@@ -115,6 +116,7 @@ Tugas:
 Tulis artikel SEO dengan sudut pandang unik, berbasis pengalaman (E-E-A-T), dan memberikan insight baru yang jarang dibahas.
 
 TARGET PANJANG ARTIKEL: Minimal ${wordCount} kata.
+BAHASA ARTIKEL: ${language}
 METODE PENULISAN: ${methodPrompts[writingMethod] || methodPrompts.standard}
 GAYA BAHASA: ${stylePrompts[writingStyle] || stylePrompts.conversational}
 
@@ -450,8 +452,8 @@ PENTING: Pastikan format [IMAGE_PROMPT: ...] tertulis dengan benar. Artikel haru
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans">
-      <header className="bg-white border-b border-slate-200 sticky top-0 z-10">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-100 text-slate-900 font-sans">
+      <header className="bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="bg-blue-600 p-2 rounded-lg">
@@ -598,6 +600,31 @@ PENTING: Pastikan format [IMAGE_PROMPT: ...] tertulis dengan benar. Artikel haru
                             <option value="1500">1500 Kata</option>
                             <option value="2000">2000 Kata</option>
                             <option value="3000">3000 Kata</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-4">
+                        <div>
+                          <label htmlFor="language" className="block text-sm font-medium text-slate-700 mb-1">
+                            Bahasa Artikel (Opsional)
+                          </label>
+                          <select
+                            id="language"
+                            value={language}
+                            onChange={(e) => setLanguage(e.target.value)}
+                            className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all bg-white"
+                          >
+                            <option value="Indonesia">Indonesia</option>
+                            <option value="Inggris">Inggris (English)</option>
+                            <option value="Mandarin">Mandarin (Chinese)</option>
+                            <option value="Jepang">Jepang (Japanese)</option>
+                            <option value="Korea">Korea (Korean)</option>
+                            <option value="Arab">Arab (Arabic)</option>
+                            <option value="Spanyol">Spanyol (Spanish)</option>
+                            <option value="Prancis">Prancis (French)</option>
+                            <option value="Jerman">Jerman (German)</option>
+                            <option value="Rusia">Rusia (Russian)</option>
                           </select>
                         </div>
                       </div>
