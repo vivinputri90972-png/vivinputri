@@ -199,10 +199,12 @@ PENTING: Pastikan format [IMAGE_PROMPT: ...] tertulis dengan benar. Artikel haru
       const contents: any[] = [{ parts: [{ text: prompt }] }];
       
       if (referenceImage) {
+        const base64Data = referenceImage.split(',')[1];
+        const mimeType = referenceImage.split(';')[0].split(':')[1];
         contents[0].parts.push({
           inlineData: {
-            mimeType: 'image/png',
-            data: referenceImage.split(',')[1]
+            mimeType: mimeType,
+            data: base64Data
           }
         });
         contents[0].parts.push({ text: "Gunakan gambar referensi yang diunggah sebagai inspirasi visual untuk artikel dan gambar yang dihasilkan." });
@@ -305,9 +307,9 @@ PENTING: Pastikan format [IMAGE_PROMPT: ...] tertulis dengan benar. Artikel haru
           }));
         }
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error generating article:', error);
-      setArticle('Maaf, terjadi kesalahan saat membuat artikel. Silakan coba lagi.');
+      setArticle(`Maaf, terjadi kesalahan saat membuat artikel: ${error?.message || 'Silakan coba lagi.'}`);
     } finally {
       setIsLoading(false);
     }
